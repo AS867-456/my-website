@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "Theme": {
+      "title": "Theme",
+      "description": "Event decoration theme setup",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "description": { "type": "string" },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "coverImage": { "type": "string" },
+        "images": { "type": "array" },
+        "videoUrl": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["name", "category", "price", "description", "coverImage"]
+    },
+    "BookingEnquiry": {
+      "title": "BookingEnquiry",
+      "description": "Customer booking enquiry lead",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "eventType": { "type": "string" },
+        "themeName": { "type": "string" },
+        "eventDate": { "type": "string" },
+        "venue": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "mobileNumber", "eventType", "eventDate", "venue"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Public gallery photo or media record",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["url", "title", "category"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global website configuration and media settings",
+      "type": "object",
+      "properties": {
+        "heroMediaType": { "type": "string" },
+        "heroVideoUrl": { "type": "string" },
+        "heroPosterUrl": { "type": "string" },
+        "heroBadgeText": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "updatedAt": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/themes/{themeId}": {
+      "schema": "Theme",
+      "description": "Collection of event decoration themes"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": "BookingEnquiry",
+      "description": "Collection of customer booking enquiries"
+    },
+    "/gallery/{galleryId}": {
+      "schema": "GalleryItem",
+      "description": "Collection of real celebration and event photos"
+    },
+    "/site_settings/{settingId}": {
+      "schema": "SiteSettings",
+      "description": "Site media and decoration banner settings"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SP Decor - Event Decoration Barnala",
+  "description": "Premium event decoration and planning storefront in Barnala, Punjab for birthdays, weddings, surprises, and parties.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

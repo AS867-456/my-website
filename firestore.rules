@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Themes collection: public read, write for admin/storefront
+    match /themes/{themeId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Gallery collection: public read, write for admin/storefront
+    match /gallery/{galleryId} {
+      allow read, write: if true;
+    }
+
+    // Customer booking enquiries
+    match /enquiries/{enquiryId} {
+      allow read, write: if true;
+    }
+
+    // Site settings (Hero media, banner videos/images)
+    match /site_settings/{settingId} {
+      allow read, write: if true;
+    }
+  }
+}
+
